@@ -6,6 +6,8 @@
     presentations/midterm-oct15.json  ->  presentations/ZenAI-Midterm-Oct15.pptx
     python3 tools/build_deliverables.py pr3
     presentations/progress-report-3-nov5.json -> presentations/ZenAI-Progress-Report-3-Nov5.pptx
+    python3 tools/build_deliverables.py final
+    presentations/final-presentation-dec3.json -> presentations/ZenAI-Final-Presentation-Dec3.pptx
     docs/build-plan.md               ->  docs/ZenAI-Build-Plan.docx
     docs/diagrams.md                 ->  docs/ZenAI-Diagrams-Source.docx
 
@@ -382,6 +384,11 @@ def build_docx(md_path, out_path, title, subtitle):
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["final"]:
+        print("→", build_pptx("presentations/final-presentation-dec3.json",
+                              "presentations/ZenAI-Final-Presentation-Dec3.pptx",
+                              accent=RGBColor(0x1B, 0x3D, 0x6F)))
+        sys.exit()
     if sys.argv[1:] == ["pr3"]:
         print("→", build_pptx("presentations/progress-report-3-nov5.json",
                               "presentations/ZenAI-Progress-Report-3-Nov5.pptx",

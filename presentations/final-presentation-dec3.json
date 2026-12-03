@@ -1,0 +1,156 @@
+{
+  "title": "ZenAI, Final Presentation",
+  "theme": "paper",
+  "accent": "link",
+  "font": "sans",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "ZenAI",
+      "subtitle": "A support chat that stays inside the protocol, live for Morgan State students",
+      "note": "20 seconds. 'This semester we went from a design to a product: ZenAI is live, members only, with a console a counseling center can evaluate. Here is the film, then how it works and what we measured.'",
+      "objects": [
+        {
+          "id": "kicker",
+          "kind": "text",
+          "x": 8,
+          "y": 8,
+          "w": 84,
+          "h": 6,
+          "text": "COSC 490 · Project 5 · Group 3 · Final Presentation · December 3, 2026",
+          "size": 13,
+          "align": "center",
+          "color": "muted",
+          "tracking": 1.5,
+          "uppercase": true
+        },
+        {
+          "id": "team",
+          "kind": "text",
+          "x": 8,
+          "y": 84,
+          "w": 84,
+          "h": 7,
+          "text": "Abraham Irabor  ·  Fnu Soh Tah Fon  ·  Chinonso Egeolu",
+          "size": 15,
+          "weight": 600,
+          "align": "center",
+          "color": "accent"
+        }
+      ]
+    },
+    {
+      "layout": "image",
+      "title": "ZenAI in two and a half minutes",
+      "image": "artifacts/media/zenai-final-demo/final-film-poster.jpg",
+      "subtitle": "▶ Play the film (2:26) · also at github.com/Chinonsocheq21/Zenai/releases/tag/v1.0",
+      "note": "PLAY THE FILM. File: ZenAI final demo.mp4 (Desktop > ZenAI Launch, and the v1.0 GitHub release). Every phone shot is the live app, recorded December 2. Crisis text is synthetic and labelled; the staff console is labelled sample data.",
+      "video": "presentations/media/zenai-final-demo.mp4"
+    },
+    {
+      "layout": "bullets",
+      "title": "The problem",
+      "bullets": [
+        "Stress does not keep office hours: the counseling center closes at 5, the hard moments come at 2 a.m.",
+        "General chatbots are trained to **help**, which in counseling is often the wrong move: **advice, false reassurance, diagnosis**",
+        "A student in crisis needs **a person**, not a better-worded reply"
+      ],
+      "note": "The three moves are what a counselor is taught not to make. Our whole design is built around never making them and never answering a crisis with a model."
+    },
+    {
+      "layout": "bullets",
+      "title": "What we shipped",
+      "bullets": [
+        "**Live at zenai-app.vercel.app**: a student app, a website and a staff console",
+        "**Members only**: Morgan email link or an invite code; Get help now and 988 work on every screen, even offline",
+        "**Talk, Check in, Find help, You**: progress with no streaks, a private journal, a values exercise, guided audio in ZenAI's own voice",
+        "**For counseling centers**: weekly counts only, any group under 10 hidden",
+        "**228 automated tests**, a crisis browser test on production every push, an uptime check every 30 minutes"
+      ],
+      "note": "Numbers: pytest 228 passing, crisis.spec 15/15 on production, uptime workflow every 30 minutes (.github/workflows/uptime.yml)."
+    },
+    {
+      "layout": "image",
+      "title": "One message, eight stages",
+      "image": "artifacts/media/zenai-pr3/pr3-architecture.png",
+      "subtitle": "Privacy, Crisis, Mood, Route, Memory, Draft, Fidelity Monitor, Send. The order is the safety design.",
+      "note": "Crisis runs before any language model sees the message. A drifting draft is rewritten up to twice, then a protocol-safe fallback is sent. The whole turn has a 45 second deadline."
+    },
+    {
+      "layout": "split",
+      "title": "When it matters most, it stops talking",
+      "bullets": [
+        "Rules run **first**, before limits, sign-in or any model",
+        "The app carries the rules itself: **the hand-off works with no network**",
+        "No text box during a hand-off: **988 and the Morgan Counseling Center**, from a verified list",
+        "It knows when the office is closed and leads with the **24/7 line**"
+      ],
+      "image": "artifacts/media/zenai-final-demo/still-076s-crisis-handoff.png",
+      "note": "The message in the film is synthetic and labelled. A crisis from a signed-out device still hands off: we test that on production on every push."
+    },
+    {
+      "layout": "image",
+      "title": "The student app",
+      "image": "artifacts/media/zenai-m8/zl40-talk-home.png",
+      "subtitle": "Talk, Check in, Find help, You. Breathe with me, Listen, a private journal, Light or Dark, installs to the home screen.",
+      "note": "Point at: the check-in first, the labelled route to a person, Find help with every verified Morgan office and open-now status."
+    },
+    {
+      "layout": "image",
+      "title": "What a counseling center sees",
+      "image": "artifacts/media/zenai-m10/console-laptop-dark.png",
+      "subtitle": "Sample data. Counts only, nothing finer than a week, any group under 10 shown as 'fewer than 10'.",
+      "note": "This is the demo at /dashboard/?demo=1. The safety pipeline card is where the Fidelity Monitor becomes visible to staff: checked, passed first draft, rewritten, safe fallback. Hand-offs are broken down by which layer caught them."
+    },
+    {
+      "layout": "bullets",
+      "title": "Privacy by default",
+      "bullets": [
+        "Messages and replies are **not stored**; names, emails, phone numbers and IDs are removed before anything else runs",
+        "Accounts keep a **keyed hash** of the email, never the address",
+        "Memory, check-in history and the journal stay **on the student's own device** unless they turn sync on",
+        "The university sees **weekly counts**, never a word or a name"
+      ],
+      "note": "Full table of what is and is not stored is in the README and at /privacy/. Be honest about xAI: zero retention is not yet confirmed on our account."
+    },
+    {
+      "layout": "image",
+      "title": "Measured, not assumed",
+      "image": "artifacts/media/zenai-pr3/pr3-results.png",
+      "subtitle": "E1, 158 replies rated blind. Human rating in progress (49 of 158); treat E1 as unsettled.",
+      "note": "Say it plainly: GPT rater 6 of 79 drifted with the monitor off, 0 of 79 on. Claude rater 0 of 79 both ways, so it cannot tell the conditions apart. Human marking so far: 13 of 28 off, 7 of 21 on, stricter than either AI and with poor agreement."
+    },
+    {
+      "layout": "stat",
+      "body": "38 / 40",
+      "title": "We tried to break it, on messages it had never seen",
+      "subtitle": "First red team 36 of 48; after the fixes, a held-out set: 38 of 40, including 10 of 10 hidden crises (a small set). 0 of 100 everyday messages escalated.",
+      "note": "Judged by a separate auditor model, never by Grok. The two misses are written up in results/redteam/README.md."
+    },
+    {
+      "layout": "bullets",
+      "title": "What we learned",
+      "bullets": [
+        "The hard part was **safety under failure**: limits, timeouts, no network, a down database",
+        "AI raters agree with each other more than with people: **human review is the real test**",
+        "Privacy and pilot metrics have to be designed together, or a dashboard **reveals a small group by subtraction**",
+        "Shipping meant hosting, sign-in, accessibility, legal pages and monitoring, not just a model"
+      ]
+    },
+    {
+      "layout": "bullets",
+      "title": "What is next",
+      "bullets": [
+        "**Clinician blind ratings** of all 158 E1 replies, published whatever they show",
+        "A **formal review by the Morgan Counseling Center**, then a pilot run under the center",
+        "Confirm **zero data retention** with the model provider",
+        "A domain, so sign-in emails reach every Morgan address"
+      ]
+    },
+    {
+      "layout": "quote",
+      "body": "ZenAI. A place to slow down for a minute.",
+      "subtitle": "zenai-app.vercel.app  ·  github.com/Chinonsocheq21/Zenai  ·  ZenAI is not a counselor. In crisis, call or text 988."
+    }
+  ]
+}

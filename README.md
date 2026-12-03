@@ -255,6 +255,7 @@ in use, against 8.4 s for the larger model, with no more drift on 40 messages.
 |---|---|
 | `presentations/ZenAI-Midterm-Oct15.pptx` | Midterm presentation, October 15 |
 | `presentations/ZenAI-Progress-Report-3-Nov5.pptx` | Progress Report 3, November 5 |
+| `presentations/ZenAI-Final-Presentation-Dec3.pptx` | Final presentation, December 3 (the demo film is embedded on slide 2) |
 
 ## Team
 
