@@ -76,7 +76,7 @@ export default function SiteHeader() {
           ))}
           <Link href="/signin/" onClick={() => setOpen(false)} className="mt-3 block rounded-full border border-line px-4 py-3 text-center font-semibold text-ink">Sign in</Link>
           <a href="/app/" className="mt-2 block rounded-full bg-navy px-4 py-3 text-center font-semibold text-white">Open ZenAI</a>
-          <p className="mt-2 text-center text-sm text-ink2">Sign in with your Morgan email or an invite code.</p>
+          <p className="mt-2 text-center text-sm text-ink2">Free for Morgan students. No sign-up needed.</p>
         </nav>
       )}
     </header>

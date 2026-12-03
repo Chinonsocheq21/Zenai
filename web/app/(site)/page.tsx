@@ -237,7 +237,7 @@ export default function Home() {
           <h2 className="font-serif text-3xl md:text-5xl">Take a minute for yourself.</h2>
           <p className="max-w-xl text-white/75">Free, private by default, and on any phone or laptop. Add it to your home screen and it opens like an app.</p>
           <a href="/app/" className="rounded-full bg-orangefill px-7 py-3.5 font-semibold text-ink hover:brightness-110">Open ZenAI</a>
-          <p className="text-sm text-white/75">Sign in with your Morgan email or an invite code.</p>
+          <p className="text-sm text-white/75">Free for Morgan students. No sign-up needed.</p>
         </div>
       </section>
     </>

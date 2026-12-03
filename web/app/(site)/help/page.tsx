@@ -64,7 +64,7 @@ export default function Help() {
         ZenAI is not a counselor and can't respond to an emergency. If something serious comes up while you're talking,
         ZenAI stops and shows you these same numbers. Nothing on this page needs an account.
       </p>
-      <NextStep href="/app/" label="Open ZenAI" note="Sign in with your Morgan email or an invite code." />
+      <NextStep href="/app/" label="Open ZenAI" note="Free for Morgan students. No sign-up needed." />
     </div>
   );
 }

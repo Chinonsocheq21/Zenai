@@ -59,7 +59,8 @@ export default function Students() {
       </section>
 
       <section aria-labelledby="signin" className="mx-auto max-w-5xl px-5 py-14">
-        <h2 id="signin" className="font-serif text-3xl md:text-4xl">How sign-in works</h2>
+        <h2 id="signin" className="font-serif text-3xl md:text-4xl">Signing in is optional</h2>
+        <p className="mt-3 text-ink2">Anyone can open ZenAI and start talking, no account needed. Signing in only lets your check-ins follow you between devices.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-3xl border border-line bg-card p-6">
             <h3 className="font-semibold">With your Morgan email</h3>
@@ -109,7 +110,7 @@ export default function Students() {
           <h2 className="font-serif text-3xl md:text-5xl">Take a minute for yourself.</h2>
           <p className="max-w-xl text-white/75">Free, private by default, and on any phone or laptop.</p>
           <a href="/app/" className="rounded-full bg-orangefill px-7 py-3.5 font-semibold text-ink hover:brightness-110">Open ZenAI</a>
-          <p className="text-sm text-white/75">Sign in with your Morgan email or an invite code.</p>
+          <p className="text-sm text-white/75">Free for Morgan students. No sign-up needed.</p>
         </div>
       </section>
     </div>

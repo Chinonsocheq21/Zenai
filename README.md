@@ -22,10 +22,11 @@ ZenAI is live at **https://zenai-app.vercel.app**
 | https://zenai-app.vercel.app/dashboard/?demo=1 | The counseling-staff console, with labelled sample data |
 | https://zenai-app.vercel.app/safety/ | The safety design, written for counseling directors |
 
-The hosted app is members only: a student signs in with a Morgan email link or
-an invite code from the team. "Get help now" and 988 work on every screen,
-including the sign-in screen and with no network, and a crisis message from
-anyone, signed in or not, is handed off.
+Anyone can open the app and talk; no account is needed. Signing in (a Morgan
+email link or an invite code) is optional and lets check-ins sync between
+devices. The hosted service can be made members only again by setting
+`REQUIRE_SIGNIN=1`. "Get help now" and 988 work on every screen, including
+with no network, and a crisis message from anyone is handed off.
 
 ### What a student gets
 
