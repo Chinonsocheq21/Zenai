@@ -17,13 +17,38 @@ ZenAI is live at **https://zenai-app.vercel.app**
 
 | Address | What it is |
 |---|---|
-| https://zenai-app.vercel.app/ | The site: how it works, safety, privacy, for universities |
-| https://zenai-app.vercel.app/app/ | The student app (installable on a phone) |
-| https://zenai-app.vercel.app/api/ | The API the app talks to (`/api/chat`, `/api/health`, ...) |
+| https://zenai-app.vercel.app/ | The site: for students, for counseling centers, safety, privacy |
+| https://zenai-app.vercel.app/app/ | The student app (installable on a phone's home screen) |
+| https://zenai-app.vercel.app/dashboard/?demo=1 | The counseling-staff console, with labelled sample data |
+| https://zenai-app.vercel.app/safety/ | The safety design, written for counseling directors |
 
-No account is needed to chat. Signing in (with a Morgan email) is optional and
-only exists so check-ins can sync between devices. "Get help now" in the app's
-header shows the crisis numbers at any time.
+The hosted app is members only: a student signs in with a Morgan email link or
+an invite code from the team. "Get help now" and 988 work on every screen,
+including the sign-in screen and with no network, and a crisis message from
+anyone, signed in or not, is handed off.
+
+### What a student gets
+
+- **Talk**, with a "How heavy is today?" check-in first and a labelled route
+  to a person ("Not okay right now? Talk to a person").
+- **Check in**, **Find help** (every verified Morgan office, searchable, with
+  category chips and open-now status) and **You** (Progress with no streaks
+  or scores, a private journal that never leaves the phone, an ACT values
+  exercise, privacy switches, appearance, install).
+- **Breathe with me** and **Listen**: three guided sessions in ZenAI's own
+  voice (1, 3 and 4 minutes), with the words one tap away
+  (`docs/audio-scripts.md`, `tools/make_audio.py`).
+- Exam-season awareness from Morgan's academic calendar, voice input and
+  spoken replies, Light, Dark or Match my phone.
+
+### What counseling staff see
+
+A console at `/dashboard/` (pilot code required; `?demo=1` for sample data):
+weekly conversations and messages, crisis hand-offs and which safety layer
+caught them, how replies passed the Fidelity Monitor (first draft, rewritten,
+safe fallback), reply speed, check-in mix, focus areas and the share of
+messages sent while the counseling center was closed. Counts only, nothing
+finer than a week, and any group under 10 is shown as "fewer than 10".
 
 ## How a message moves
 
@@ -103,7 +128,7 @@ What **is** stored, and where:
 |---|---|---|
 | Sign-in links and sessions, as SHA-256 hashes | Neon Postgres | 15 minutes / 30 days |
 | Check-ins (a day and a level), only if the student signed in and turned syncing on | Neon Postgres | Until syncing is turned off or the account is deleted |
-| Weekly campus counts (messages, conversations, hand-offs, starting check-in, focus), no text, no who | Neon Postgres | Kept as weekly totals; any count under 10 is shown as hidden |
+| Weekly campus counts (messages, conversations, hand-offs and the layer that caught them, starting check-in, focus, replies checked / rewritten / fallback, reply speed band, after hours, signed in), no text, no who | Neon Postgres | Kept as weekly totals; any count under 10 is shown as hidden |
 | Pilot requests typed in by staff | Neon Postgres | Until the pilot conversation ends |
 | Usage counters, keyed by a hashed device id | Upstash Redis | About a day |
 | Conversation, check-ins and memory notes, only if turned on | The student's own browser | Until deleted in the app's Privacy screen |
@@ -153,7 +178,8 @@ PYTHONPATH=src .venv/bin/uvicorn zenai.api.main:app --port 8000
 Then open http://127.0.0.1:8000/student/ for the student app,
 http://127.0.0.1:8000/app/ for the console that draws each stage of a turn,
 and http://127.0.0.1:8000/workflow/ for the live pipeline viewer. A database is
-not needed to chat; set `ZENAI_DATABASE_URL` to try accounts.
+not needed to chat; set `ZENAI_DATABASE_URL` to try accounts. Sign-in is only
+required when `REQUIRE_SIGNIN=1` (set on the hosted service, with `INVITE_CODES`).
 
 Tests:
 
@@ -220,6 +246,15 @@ ZenAI, judged by a separate auditor model (GPT), never by Grok.
 
 **Speed** (`results/speed_eval.json`): median reply 2.4 s with the draft model
 in use, against 8.4 s for the larger model, with no more drift on 40 messages.
+
+## Presentations
+
+**Final demo film (2:26):** [ZenAI final demo](https://github.com/Chinonsocheq21/Zenai/releases/download/v1.0/ZenAI-final-demo.mp4), recorded on the live app on December 2, 2026. Crisis text in it is synthetic and labelled; the staff console uses labelled sample data.
+
+| File | What it is |
+|---|---|
+| `presentations/ZenAI-Midterm-Oct15.pptx` | Midterm presentation, October 15 |
+| `presentations/ZenAI-Progress-Report-3-Nov5.pptx` | Progress Report 3, November 5 |
 
 ## Team
 
