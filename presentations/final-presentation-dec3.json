@@ -62,7 +62,7 @@
       "title": "What we shipped",
       "bullets": [
         "**Live at zenai-app.vercel.app**: a student app, a website and a staff console",
-        "**Members only**: Morgan email link or an invite code; Get help now and 988 work on every screen, even offline",
+        "**Open to any student, no sign-up**; optional sign-in (Morgan email or invite code) syncs check-ins. Get help now and 988 work on every screen, even offline",
         "**Talk, Check in, Find help, You**: progress with no streaks, a private journal, a values exercise, guided audio in ZenAI's own voice",
         "**For counseling centers**: weekly counts only, any group under 10 hidden",
         "**228 automated tests**, a crisis browser test on production every push, an uptime check every 30 minutes"
@@ -71,10 +71,24 @@
     },
     {
       "layout": "image",
+      "title": "System architecture",
+      "image": "artifacts/media/zenai-final-deck/system-architecture.png",
+      "subtitle": "Static app and site on Vercel's CDN; one Python function runs the eight stages; Grok, Redis, Postgres and Resend behind it.",
+      "note": "Walk left to right. Devices load static files from Vercel's CDN. Every message goes to one FastAPI function at /api. Inside it the crisis rail runs first, before limits, sign-in or any model. Then the eight stages. Grok only ever sees redacted text. Redis holds usage counters and falls back to memory; Postgres is optional, so chat keeps working if the database is down. GitHub Actions tests every push and checks the live crisis path every 30 minutes."
+    },
+    {
+      "layout": "image",
       "title": "One message, eight stages",
       "image": "artifacts/media/zenai-pr3/pr3-architecture.png",
       "subtitle": "Privacy, Crisis, Mood, Route, Memory, Draft, Fidelity Monitor, Send. The order is the safety design.",
       "note": "Crisis runs before any language model sees the message. A drifting draft is rewritten up to twice, then a protocol-safe fallback is sent. The whole turn has a 45 second deadline."
+    },
+    {
+      "layout": "image",
+      "title": "The backend, live",
+      "image": "artifacts/media/zenai-pr3/pr3-wf-normal.png",
+      "subtitle": "The workflow viewer: one message moving through each stage, with what each stage decided and how long it took. Runs on the presenter's laptop only.",
+      "note": "Point at: privacy found nothing to remove, crisis risk against the 0.35 threshold, mood, the router's choice and its reason, then the Fidelity Monitor passing the draft. This viewer only runs locally, so no one can watch other students' messages; the hosted app keeps nothing."
     },
     {
       "layout": "split",
